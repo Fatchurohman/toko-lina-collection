@@ -1,27 +1,54 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LINA COLLECTION | Etalase Eksklusif</title>
+  <title>LINA COLLECTION | Fashion & Home Living</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            sand: '#F2EDE4',
+            charcoal: '#1C1917',
+            gold: {
+              DEFAULT: '#A6834B',
+              dark: '#8C6B38',
+              light: '#D4B785',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b0c10; color: #e0e0e0; }
-    .font-serif-custom { font-family: 'Cormorant Garamond', serif; }
-    .gold-accent { color: #d4af37; }
-    .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     @keyframes pulse-green {
       0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background-color: #22c55e;
       border-radius: 50%;
       display: inline-block;
@@ -29,100 +56,437 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="font-sans min-h-screen flex flex-col antialiased selection:bg-gold/20 selection:text-charcoal">
 
-  <!-- Header Utama -->
-  <header class="sticky top-0 z-50 glass-card px-6 py-4 flex flex-col items-center justify-center text-center border-b border-white/10">
-    <!-- Judul Toko -->
-    <h1 class="font-serif-custom text-3xl md:text-4xl font-bold tracking-widest gold-accent uppercase">LINA COLLECTION</h1>
-    
-    <!-- Sub Judul Alamat & Telepon -->
-    <p class="text-xs md:text-sm text-gray-300 font-light mt-1 tracking-wide">
-      Perum Candi Gebang Permai blok DD12a, Telp. (0274)883124
+  <!-- Top Info Bar -->
+  <div class="bg-charcoal text-stone-300 text-[11px] tracking-wide py-2 px-4 text-center">
+    <p class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5">
+      <span>Perum Candi Gebang Permai Blok DD12a</span>
+      <span class="hidden sm:inline text-stone-600">•</span>
+      <a href="tel:0274883124" class="hover:text-gold-light transition">Telp. (0274) 883124</a>
     </p>
+  </div>
 
-    <!-- Kredit Developer + Animasi Kelap-Kelip -->
-    <div class="flex items-center gap-2 mt-2">
-      <span class="status-dot"></span>
-      <span class="text-[11px] tracking-wider text-gray-400 font-mono">developer : fatur62</span>
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#" class="flex flex-col">
+        <span class="font-serif text-2xl md:text-3xl font-bold tracking-[0.14em] text-charcoal leading-none">LINA COLLECTION</span>
+        <span class="text-[10px] uppercase tracking-[0.25em] text-gold mt-1">Fashion & Home Living</span>
+      </a>
+
+      <!-- Search Desktop -->
+      <div class="hidden md:flex items-center flex-1 max-w-md mx-6">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="search-desktop" type="text" placeholder="Cari baju, bedcover, jarik, atau kode..."
+            class="w-full pl-10 pr-4 py-2 text-xs bg-white border border-stone-200 rounded-full focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30 transition placeholder:text-stone-400">
+        </div>
+      </div>
+
+      <!-- Direct WA Button -->
+      <a id="header-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 bg-charcoal hover:bg-gold text-white text-xs font-medium tracking-wider uppercase rounded-full transition duration-300 shrink-0">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.547-5.375-4.75-.156-.203-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.266.656.922 2.25 1 2.406.078.156.141.344.031.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+        <span class="hidden sm:inline">Hubungi Kami</span>
+        <span class="sm:hidden">Chat</span>
+      </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="py-8 px-6 text-center max-w-3xl mx-auto">
-    <span class="text-xs uppercase tracking-[0.3em] gold-accent mb-2 block">Koleksi Fashion & Home Living</span>
-    <h2 class="font-serif-custom text-2xl md:text-3xl font-normal leading-tight mb-2">Pilihan Terbaik untuk Keluarga Anda</h2>
-    <p class="text-gray-400 text-xs md:text-sm max-w-lg mx-auto font-light">Menyediakan busana pria, wanita, anak-anak, selimut, bedcover, hingga kain jarik berkualitas.</p>
-  </section>
-
-  <!-- Filter Kategori -->
-  <section class="max-w-6xl mx-auto px-6 mb-8">
-    <div class="flex gap-2.5 overflow-x-auto pb-3 text-xs tracking-wider uppercase no-scrollbar">
-      <button onclick="filterKategori('Semua')" class="px-4 py-2 rounded-full glass-card border border-yellow-500/40 gold-accent whitespace-nowrap">Semua</button>
-      <button onclick="filterKategori('Pria')" class="px-4 py-2 rounded-full glass-card text-gray-300 hover:gold-accent whitespace-nowrap">Pria</button>
-      <button onclick="filterKategori('Wanita')" class="px-4 py-2 rounded-full glass-card text-gray-300 hover:gold-accent whitespace-nowrap">Wanita</button>
-      <button onclick="filterKategori('Anak')" class="px-4 py-2 rounded-full glass-card text-gray-300 hover:gold-accent whitespace-nowrap">Anak-Anak</button>
-      <button onclick="filterKategori('Bedcover')" class="px-4 py-2 rounded-full glass-card text-gray-300 hover:gold-accent whitespace-nowrap">Bedcover & Selimut</button>
-      <button onclick="filterKategori('Jarik')" class="px-4 py-2 rounded-full glass-card text-gray-300 hover:gold-accent whitespace-nowrap">Jarik</button>
+  <!-- Hero Editorial Section -->
+  <section class="relative bg-sand/70 border-b border-stone-200/70">
+    <div class="max-w-5xl mx-auto px-6 py-12 md:py-16 text-center">
+      <div class="inline-flex items-center gap-3 mb-4">
+        <span class="w-8 h-[1px] bg-gold"></span>
+        <span class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">Katalog Resmi</span>
+        <span class="w-8 h-[1px] bg-gold"></span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-charcoal leading-[1.15] tracking-tight">
+        Keanggunan Busana &amp; Kenyamanan <span class="italic font-normal text-gold-dark">Hunian Keluarga</span>
+      </h1>
+      <p class="text-stone-600 text-xs sm:text-sm max-w-xl mx-auto mt-4 leading-relaxed font-light">
+        Kurasi pilihan busana pria, wanita, anak-anak, selimut, bedcover lembut, hingga kain jarik motif klasik dengan kualitas bahan terpercaya.
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <a href="#katalog" class="px-6 py-2.5 bg-charcoal hover:bg-gold text-white text-xs uppercase tracking-[0.18em] rounded-full transition duration-300">
+          Lihat Koleksi
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Grid Produk Ringkas & Cepat Loading -->
-  <section class="max-w-6xl mx-auto px-6">
-    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-      <div class="col-span-full text-center py-12 text-gray-500 text-sm">Memuat koleksi LINA COLLECTION...</div>
+  <!-- Demo Notice (Otomatis hilang jika kredensial Supabase sudah diisi) -->
+  <div id="demo-banner" class="hidden bg-amber-50 border-b border-amber-200/80 text-amber-900 text-xs text-center py-2 px-4">
+    <strong>Mode Preview:</strong> Menampilkan produk contoh. Masukkan <code>SUPABASE_URL</code> &amp; <code>SUPABASE_KEY</code> asli di script untuk memuat database Anda.
+  </div>
+
+  <!-- Main Catalog Area -->
+  <main id="katalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 md:py-12">
+
+    <!-- Mobile Search -->
+    <div class="md:hidden mb-5">
+      <div class="relative">
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+        </svg>
+        <input id="search-mobile" type="text" placeholder="Cari produk atau kode barang..."
+          class="w-full pl-10 pr-4 py-2.5 text-xs bg-white border border-stone-200 rounded-full focus:outline-none focus:border-gold transition">
+      </div>
     </div>
-  </section>
+
+    <!-- Filter Kategori & Sort Bar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-stone-200/80 mb-8">
+      <!-- Category Pills -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+        <button data-kat="Semua" onclick="filterKategori('Semua')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-charcoal text-white">Semua</button>
+        <button data-kat="Pria" onclick="filterKategori('Pria')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-white text-stone-600 border border-stone-200 hover:border-gold hover:text-charcoal">Pria</button>
+        <button data-kat="Wanita" onclick="filterKategori('Wanita')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-white text-stone-600 border border-stone-200 hover:border-gold hover:text-charcoal">Wanita</button>
+        <button data-kat="Anak" onclick="filterKategori('Anak')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-white text-stone-600 border border-stone-200 hover:border-gold hover:text-charcoal">Anak-Anak</button>
+        <button data-kat="Bedcover" onclick="filterKategori('Bedcover')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-white text-stone-600 border border-stone-200 hover:border-gold hover:text-charcoal">Bedcover &amp; Selimut</button>
+        <button data-kat="Jarik" onclick="filterKategori('Jarik')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-white text-stone-600 border border-stone-200 hover:border-gold hover:text-charcoal">Jarik</button>
+      </div>
+
+      <!-- Count & Sort -->
+      <div class="flex items-center justify-between lg:justify-end gap-4 shrink-0">
+        <span id="product-count" class="text-xs text-stone-500">Memuat katalog...</span>
+        <select id="sort-select" onchange="applyFilters()" class="text-xs bg-white border border-stone-200 rounded-lg px-3 py-2 text-stone-700 focus:outline-none focus:border-gold cursor-pointer">
+          <option value="newest">Terbaru</option>
+          <option value="price-asc">Harga Terendah</option>
+          <option value="price-desc">Harga Tertinggi</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <!-- Skeleton Loader -->
+      <div class="animate-pulse bg-white rounded-xl overflow-hidden border border-stone-100">
+        <div class="aspect-[4/5] bg-stone-200"></div>
+        <div class="p-4 space-y-2.5">
+          <div class="h-2.5 bg-stone-200 rounded w-1/3"></div>
+          <div class="h-4 bg-stone-200 rounded w-3/4"></div>
+          <div class="h-3.5 bg-stone-200 rounded w-1/2"></div>
+        </div>
+      </div>
+      <div class="animate-pulse bg-white rounded-xl overflow-hidden border border-stone-100">
+        <div class="aspect-[4/5] bg-stone-200"></div>
+        <div class="p-4 space-y-2.5">
+          <div class="h-2.5 bg-stone-200 rounded w-1/3"></div>
+          <div class="h-4 bg-stone-200 rounded w-3/4"></div>
+          <div class="h-3.5 bg-stone-200 rounded w-1/2"></div>
+        </div>
+      </div>
+      <div class="animate-pulse bg-white rounded-xl overflow-hidden border border-stone-100 hidden md:block">
+        <div class="aspect-[4/5] bg-stone-200"></div>
+        <div class="p-4 space-y-2.5">
+          <div class="h-2.5 bg-stone-200 rounded w-1/3"></div>
+          <div class="h-4 bg-stone-200 rounded w-3/4"></div>
+          <div class="h-3.5 bg-stone-200 rounded w-1/2"></div>
+        </div>
+      </div>
+      <div class="animate-pulse bg-white rounded-xl overflow-hidden border border-stone-100 hidden lg:block">
+        <div class="aspect-[4/5] bg-stone-200"></div>
+        <div class="p-4 space-y-2.5">
+          <div class="h-2.5 bg-stone-200 rounded w-1/3"></div>
+          <div class="h-4 bg-stone-200 rounded w-3/4"></div>
+          <div class="h-3.5 bg-stone-200 rounded w-1/2"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm" onclick="if(event.target === this) closeModal()">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2 relative animate-[fadeIn_0.2s_ease-out]">
+      <button onclick="closeModal()" aria-label="Tutup" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-charcoal hover:text-white text-charcoal flex items-center justify-center shadow transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="aspect-[4/5] sm:aspect-auto bg-stone-100 overflow-hidden">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <div class="p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="modal-cat" class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-sand text-gold-dark font-medium"></span>
+            <span id="modal-code" class="text-[11px] font-mono text-stone-400"></span>
+          </div>
+          <h3 id="modal-title" class="font-serif text-2xl font-semibold text-charcoal leading-snug"></h3>
+          <p id="modal-price" class="text-lg font-semibold text-gold-dark mt-2"></p>
+          <div class="w-10 h-[1px] bg-stone-200 my-4"></div>
+          <p id="modal-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed font-light"></p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-stone-100">
+          <a id="modal-wa" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-charcoal hover:bg-gold text-white text-xs uppercase tracking-widest font-medium rounded-xl transition duration-300">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.547-5.375-4.75-.156-.203-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.266.656.922 2.25 1 2.406.078.156.141.344.031.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+            Tanya &amp; Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-stone-300 mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-stone-800">
+      <div>
+        <h2 class="font-serif text-2xl font-bold tracking-[0.14em] text-white">LINA COLLECTION</h2>
+        <p class="text-xs text-stone-400 mt-3 leading-relaxed max-w-xs">
+          Pilihan lengkap busana keluarga dan perlengkapan rumah tangga berkualitas dengan pelayanan ramah dan terpercaya.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.2em] text-gold-light font-medium mb-3">Alamat Toko</h3>
+        <p class="text-xs text-stone-400 leading-relaxed">
+          Perum Candi Gebang Permai Blok DD12a<br>
+          Yogyakarta<br>
+          Telp. (0274) 883124
+        </p>
+      </div>
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.2em] text-gold-light font-medium mb-3">Kategori Utama</h3>
+        <div class="flex flex-wrap gap-2 text-xs text-stone-400">
+          <button onclick="filterKategori('Pria'); window.scrollTo({top: 400, behavior: 'smooth'})" class="hover:text-white transition">Busana Pria</button>
+          <span>•</span>
+          <button onclick="filterKategori('Wanita'); window.scrollTo({top: 400, behavior: 'smooth'})" class="hover:text-white transition">Busana Wanita</button>
+          <span>•</span>
+          <button onclick="filterKategori('Anak'); window.scrollTo({top: 400, behavior: 'smooth'})" class="hover:text-white transition">Anak-Anak</button>
+          <span>•</span>
+          <button onclick="filterKategori('Bedcover'); window.scrollTo({top: 400, behavior: 'smooth'})" class="hover:text-white transition">Bedcover</button>
+          <span>•</span>
+          <button onclick="filterKategori('Jarik'); window.scrollTo({top: 400, behavior: 'smooth'})" class="hover:text-white transition">Kain Jarik</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-500">
+      <p>&copy; <span id="year"></span> LINA COLLECTION. All rights reserved.</p>
+      <div class="flex items-center gap-2 bg-white/5 px-3 py-1 rounded-full border border-white/10">
+        <span class="status-dot"></span>
+        <span class="font-mono tracking-wider text-stone-400">developer : fatur62</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
+    // === KONFIGURASI TOKO ===
     const SUPABASE_URL = 'https://PROJECT_ID_KAMU.supabase.co';
     const SUPABASE_KEY = 'ANON_KEY_SUPABASE_KAMU';
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const WA_NUMBER = '6281234567890'; // Format internasional tanpa tanda +
+
+    const FALLBACK_IMG = 'https://placehold.co/600x750/F2EDE4/8C6B38?text=Lina+Collection';
+
+    // Data contoh (hanya muncul jika SUPABASE_URL masih placeholder)
+    const DEMO_PRODUCTS = [
+      { id: 1, kode_barang: 'WN-014', title: 'Tunik Linen Premium Olive', category: 'Wanita', description: 'Bahan katun linen adem, potongan elegan cocok untuk acara santai maupun semi-formal.', harga_jual: 185000, image_url: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, kode_barang: 'PR-008', title: 'Kemeja Katun Oxford Sand', category: 'Pria', description: 'Kemeja lengan panjang berbahan katun oxford lembut, jahitan rapi dan tidak mudah kusut.', harga_jual: 165000, image_url: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, kode_barang: 'BC-022', title: 'Set Bedcover Katun Jepang King', category: 'Bedcover', description: 'Lembut, dingin di kulit, lengkap dengan sprei 180x200, 2 sarung bantal & 2 sarung guling.', harga_jual: 425000, image_url: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80' },
+      { id: 4, kode_barang: 'JR-005', title: 'Kain Jarik Batik Solo Sogan', category: 'Jarik', description: 'Kain jarik primisima halus dengan motif sogan klasik khas Jawa, warna awet dan nyaman dipakai.', harga_jual: 115000, image_url: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80' }
+    ];
 
     let allProducts = [];
+    let currentCategory = 'Semua';
+    let searchQuery = '';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('header-wa-btn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo LINA COLLECTION, saya ingin bertanya mengenai koleksi produk yang tersedia.')}`;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRupiah(angka) {
+      return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+    }
+
+    function buildWaLink(p) {
+      const msg = `Halo LINA COLLECTION, saya tertarik dengan produk: ${p.title || '-'} (Kode: ${p.kode_barang || '-'}) - ${formatRupiah(p.harga_jual)}. Apakah masih tersedia?`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
 
     async function loadProducts() {
-      const { data, error } = await _supabase.from('products').select('*').order('id', { ascending: false });
-      if (error) { console.error(error); return; }
-      allProducts = data;
-      renderProducts(allProducts);
+      // Gunakan mode preview jika kredensial belum diganti
+      if (SUPABASE_URL.includes('PROJECT_ID_KAMU') || SUPABASE_KEY.includes('ANON_KEY_SUPABASE_KAMU')) {
+        document.getElementById('demo-banner').classList.remove('hidden');
+        allProducts = DEMO_PRODUCTS;
+        applyFilters();
+        return;
+      }
+
+      try {
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data, error } = await _supabase
+          .from('products')
+          .select('*')
+          .order('id', { ascending: false });
+
+        if (error) throw error;
+        allProducts = data || [];
+        applyFilters();
+      } catch (err) {
+        console.error('Supabase Error:', err);
+        document.getElementById('product-count').textContent = 'Gagal memuat data';
+        document.getElementById('product-grid').innerHTML = `
+          <div class="col-span-full text-center py-16 px-4 bg-white rounded-2xl border border-stone-200">
+            <p class="font-serif text-xl text-charcoal mb-1">Gagal Memuat Koleksi</p>
+            <p class="text-xs text-stone-500 mb-4">Periksa koneksi internet atau konfigurasi database Anda.</p>
+            <button onclick="loadProducts()" class="px-5 py-2 bg-charcoal text-white text-xs uppercase tracking-wider rounded-full hover:bg-gold transition">Coba Lagi</button>
+          </div>
+        `;
+      }
+    }
+
+    function filterKategori(kat) {
+      currentCategory = kat;
+
+      // Update tampilan tombol aktif
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isActive = btn.dataset.kat === kat;
+        if (isActive) {
+          btn.className = 'cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-charcoal text-white shadow-sm';
+        } else {
+          btn.className = 'cat-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition duration-200 bg-white text-stone-600 border border-stone-200 hover:border-gold hover:text-charcoal';
+        }
+      });
+
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const sortBy = document.getElementById('sort-select').value;
+      const q = searchQuery.trim().toLowerCase();
+
+      let filtered = allProducts.filter(p => {
+        const matchCat = currentCategory === 'Semua' ||
+          (p.category && p.category.toLowerCase().includes(currentCategory.toLowerCase()));
+        const matchSearch = !q ||
+          (p.title && p.title.toLowerCase().includes(q)) ||
+          (p.kode_barang && p.kode_barang.toLowerCase().includes(q)) ||
+          (p.description && p.description.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      if (sortBy === 'price-asc') {
+        filtered.sort((a, b) => Number(a.harga_jual || 0) - Number(b.harga_jual || 0));
+      } else if (sortBy === 'price-desc') {
+        filtered.sort((a, b) => Number(b.harga_jual || 0) - Number(a.harga_jual || 0));
+      }
+
+      document.getElementById('product-count').textContent = `Menampilkan ${filtered.length} produk`;
+      renderProducts(filtered);
     }
 
     function renderProducts(items) {
       const grid = document.getElementById('product-grid');
+
       if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-10">Belum ada barang ditampilkan.</div>`;
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 px-4 bg-white rounded-2xl border border-stone-200/80">
+            <p class="font-serif text-xl text-charcoal">Produk Tidak Ditemukan</p>
+            <p class="text-xs text-stone-500 mt-1">Coba pilih kategori lain atau ubah kata kunci pencarian Anda.</p>
+          </div>
+        `;
         return;
       }
-      grid.innerHTML = items.map(p => `
-        <div class="glass-card rounded-xl overflow-hidden flex flex-col justify-between group">
-          <div>
-            <div class="aspect-[4/5] overflow-hidden bg-gray-900 relative">
-              <img src="${p.image_url}" alt="${p.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-              <span class="absolute top-2 left-2 text-[9px] uppercase tracking-wider bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-gray-300">${p.category}</span>
+
+      grid.innerHTML = items.map(p => {
+        const safeId = escapeHtml(p.id);
+        const safeTitle = escapeHtml(p.title || 'Tanpa Nama');
+        const safeCat = escapeHtml(p.category || 'Koleksi');
+        const safeCode = escapeHtml(p.kode_barang || '-');
+        const safeDesc = escapeHtml(p.description || '');
+        const safeImg = escapeHtml(p.image_url || FALLBACK_IMG);
+
+        return `
+          <article class="group bg-white rounded-xl overflow-hidden border border-stone-200/70 hover:border-gold/50 hover:shadow-lg hover:shadow-stone-200/60 transition duration-300 flex flex-col justify-between">
+            <div>
+              <div onclick="openModal('${safeId}')" class="aspect-[4/5] overflow-hidden bg-sand relative cursor-pointer">
+                <img src="${safeImg}" alt="${safeTitle}" loading="lazy" decoding="async"
+                  onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out">
+                <span class="absolute top-2.5 left-2.5 text-[10px] uppercase tracking-wider bg-white/90 backdrop-blur-sm text-charcoal px-2.5 py-0.5 rounded-full font-medium shadow-sm">
+                  ${safeCat}
+                </span>
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/50 to-transparent p-3 opacity-0 group-hover:opacity-100 transition duration-300 hidden sm:flex justify-end">
+                  <span class="text-[10px] uppercase tracking-widest bg-white/95 text-charcoal px-2.5 py-1 rounded-full font-medium">Lihat Detail</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 sm:p-4">
+                <p class="text-[10px] font-mono text-stone-400 uppercase tracking-wider">${safeCode}</p>
+                <h3 onclick="openModal('${safeId}')" class="font-serif text-base sm:text-lg font-semibold text-charcoal leading-snug mt-0.5 cursor-pointer hover:text-gold-dark transition line-clamp-2">
+                  ${safeTitle}
+                </h3>
+                ${safeDesc ? `<p class="text-xs text-stone-500 mt-1 line-clamp-2 font-light leading-relaxed">${safeDesc}</p>` : ''}
+                <p class="text-sm sm:text-base font-semibold text-gold-dark mt-2.5">${formatRupiah(p.harga_jual)}</p>
+              </div>
             </div>
-            <div class="p-3">
-              <p class="text-[9px] font-mono text-gray-500 uppercase">${p.kode_barang}</p>
-              <h3 class="font-serif-custom text-base font-semibold tracking-wide text-gray-100 mt-0.5">${p.title}</h3>
-              <p class="text-xs text-gray-400 mt-1 line-clamp-2 font-light">${p.description || ''}</p>
-              <p class="text-sm font-semibold gold-accent mt-2">Rp ${Number(p.harga_jual).toLocaleString('id-ID')}</p>
+
+            <div class="px-3.5 sm:px-4 pb-3.5 sm:pb-4 pt-0">
+              <a href="${buildWaLink(p)}" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-center gap-1.5 w-full py-2.5 text-[11px] uppercase tracking-widest font-medium bg-ivory hover:bg-charcoal text-charcoal hover:text-white border border-stone-200 hover:border-charcoal rounded-lg transition duration-300">
+                Tanya Produk
+              </a>
             </div>
-          </div>
-          <div class="p-3 pt-0">
-            <a href="https://wa.me/6281234567890?text=Halo%20LINA%20COLLECTION,%20saya%20tertarik%20dengan%20produk:%20${encodeURIComponent(p.title)}%20(Kode:%20${p.kode_barang})" 
-               target="_blank" 
-               class="block w-full text-center py-2 text-[10px] uppercase tracking-widest bg-white/5 hover:bg-yellow-600 hover:text-black border border-white/10 rounded-lg transition duration-300">
-               Tanya Produk
-            </a>
-          </div>
-        </div>
-      `).join('');
+          </article>
+        `;
+      }).join('');
     }
 
-    function filterKategori(kat) {
-      if (kat === 'Semua') renderProducts(allProducts);
-      else renderProducts(allProducts.filter(p => p.category && p.category.toLowerCase().includes(kat.toLowerCase())));
+    function openModal(id) {
+      const p = allProducts.find(item => String(item.id) === String(id));
+      if (!p) return;
+
+      const modal = document.getElementById('product-modal');
+      const img = document.getElementById('modal-img');
+      img.src = p.image_url || FALLBACK_IMG;
+      img.alt = p.title || '';
+      img.onerror = () => { img.src = FALLBACK_IMG; };
+
+      document.getElementById('modal-cat').textContent = p.category || 'Koleksi';
+      document.getElementById('modal-code').textContent = p.kode_barang ? `Kode: ${p.kode_barang}` : '';
+      document.getElementById('modal-title').textContent = p.title || 'Tanpa Nama';
+      document.getElementById('modal-price').textContent = formatRupiah(p.harga_jual);
+      document.getElementById('modal-desc').textContent = p.description || 'Hubungi kami melalui WhatsApp untuk informasi detail ukuran, stok warna, dan ketersediaan bahan.';
+      document.getElementById('modal-wa').href = buildWaLink(p);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
+
+    function closeModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Sinkronisasi input search desktop & mobile
+    ['search-desktop', 'search-mobile'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        searchQuery = e.target.value;
+        const otherId = id === 'search-desktop' ? 'search-mobile' : 'search-desktop';
+        document.getElementById(otherId).value = searchQuery;
+        applyFilters();
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
 
     loadProducts();
   </script>
